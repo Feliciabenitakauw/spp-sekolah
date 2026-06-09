@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pengaturan Role &amp; Hak Akses - PAUD Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#943700",
+                        "on-secondary-container": "#fffbff",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed": "#0f0069",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-surface": "#213145",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#ffdbcd",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-container": "#eeefff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-background": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#bc4800",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-container": "#645efb",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#4b41e1",
+                        "outline": "#737686",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#ffede6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#e2dfff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-secondary-fixed-variant": "#3323cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "code": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "code": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-indicator {
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        /* Custom scrollbar for better UI */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c3c6d7;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #737686;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-inverse-surface flex flex-col shadow-md z-50">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-lg bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">school</span>
+</div>
+<div>
+<h1 class="font-display-sm text-display-sm text-surface-container-lowest leading-tight">PAUD Management</h1>
+<p class="font-label-md text-label-md text-outline-variant opacity-70">Administrator</p>
+</div>
+</div>
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-xl font-label-md flex items-center justify-center gap-2 mb-8 hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[20px]">add_card</span>
+                Input Pembayaran Baru
+            </button>
+<nav class="flex-grow space-y-1">
+<a class="text-outline-variant hover:text-surface-container-lowest px-4 py-3 flex items-center gap-3 transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-outline-variant hover:text-surface-container-lowest px-4 py-3 flex items-center gap-3 transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Pembayaran SPP</span>
+</a>
+<a class="text-outline-variant hover:text-surface-container-lowest px-4 py-3 flex items-center gap-3 transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Data Siswa</span>
+</a>
+<a class="text-outline-variant hover:text-surface-container-lowest px-4 py-3 flex items-center gap-3 transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Laporan Keuangan</span>
+</a>
+<a class="text-outline-variant hover:text-surface-container-lowest px-4 py-3 flex items-center gap-3 transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Manajemen Kelas</span>
+</a>
+<a class="bg-primary-container/20 text-on-primary-container border-l-4 border-primary px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Pengaturan</span>
+</a>
+</nav>
+</div>
+<div class="mt-auto p-6 border-t border-on-surface-variant/10 space-y-1">
+<a class="text-outline-variant hover:text-surface-container-lowest px-4 py-3 flex items-center gap-3 transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-label-md text-label-md">Bantuan</span>
+</a>
+<a class="text-outline-variant hover:text-surface-container-lowest px-4 py-3 flex items-center gap-3 transition-colors hover:bg-on-surface-variant/10 rounded-lg" href="#">
+<span class="material-symbols-outlined text-error">logout</span>
+<span class="font-label-md text-label-md">Keluar</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center h-16 px-6 ml-[260px] w-[calc(100%-260px)] bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-md w-64 focus:ring-2 focus:ring-primary/20" placeholder="Cari menu atau data..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4">
+<button class="relative p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-surface-container-lowest"></span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">mail</span>
+</button>
+</div>
+<div class="h-8 w-px bg-outline-variant"></div>
+<div class="flex items-center gap-3 cursor-pointer group">
+<div class="text-right">
+<p class="font-label-md text-on-surface">Admin Utama</p>
+<p class="text-[10px] text-on-surface-variant">Super Admin</p>
+</div>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKXS4qXFK_v-uOBxREDistSi1LIi0IKzc6wsEi3eIS92PCwt96ogTaRHtREqzwGtYpZentLpL-ShzJZa7c6iWfx1Yqquv4dvJapxU3_vnwN0e-KyqXDvGvu1Fg7ezvlLcWcIAXT7Ly0h_ThOprJ6DEJOO1e-08dqcCwwSxWso60Fny4YbJrhJBtfO3R5oCiVHFXfd2Q3eh3dbpoiZr8ENPKDCtVKWLvBIhv7SM4rzo9O-qArpCyJ1U8HFv3FRiWEtr6K9WPsLr1U8"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] p-lg min-h-[calc(100vh-64px)] bg-background">
+<div class="max-w-container-max mx-auto">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-xl">
+<div>
+<nav class="flex items-center gap-2 text-label-md text-on-surface-variant mb-2">
+<span>Pengaturan</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary">Role &amp; Hak Akses</span>
+</nav>
+<h2 class="font-display-sm text-display-sm text-on-surface">Pengaturan Role &amp; Hak Akses</h2>
+<p class="font-body-md text-on-surface-variant mt-1">Kelola perizinan akses untuk setiap tingkatan pengguna sistem.</p>
+</div>
+<button class="bg-primary text-on-primary px-lg py-sm rounded-xl font-label-md flex items-center gap-2 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+<span class="material-symbols-outlined text-[20px]">save</span>
+                    Simpan Perubahan
+                </button>
+</div>
+<div class="grid grid-cols-12 gap-lg">
+<!-- Role Selection Sidebar (Left) -->
+<div class="col-span-12 lg:col-span-3">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low">
+<h3 class="font-title-lg text-title-lg text-on-surface">Daftar Role</h3>
+</div>
+<div class="flex flex-col">
+<!-- Role Items -->
+<button class="role-tab flex items-center justify-between p-4 bg-primary-container/10 border-l-4 border-primary text-primary transition-all">
+<div class="flex items-center gap-3 text-left">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<div>
+<p class="font-label-md">Administrator</p>
+<p class="text-[10px] opacity-80">Akses Penuh Sistem</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="role-tab flex items-center justify-between p-4 hover:bg-surface-container-low text-on-surface-variant transition-all">
+<div class="flex items-center gap-3 text-left">
+<span class="material-symbols-outlined">payments</span>
+<div>
+<p class="font-label-md text-on-surface">Bendahara</p>
+<p class="text-[10px]">Fokus Keuangan &amp; SPP</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="role-tab flex items-center justify-between p-4 hover:bg-surface-container-low text-on-surface-variant transition-all">
+<div class="flex items-center gap-3 text-left">
+<span class="material-symbols-outlined">school</span>
+<div>
+<p class="font-label-md text-on-surface">Kepala Sekolah</p>
+<p class="text-[10px]">Monitoring &amp; Laporan</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+<button class="role-tab flex items-center justify-between p-4 hover:bg-surface-container-low text-on-surface-variant transition-all">
+<div class="flex items-center gap-3 text-left">
+<span class="material-symbols-outlined">person</span>
+<div>
+<p class="font-label-md text-on-surface">Guru</p>
+<p class="text-[10px]">Manajemen Kelas &amp; Siswa</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+<div class="p-4 bg-surface-container-lowest border-t border-outline-variant">
+<button class="w-full py-2 border-2 border-dashed border-outline-variant rounded-lg text-on-surface-variant font-label-md hover:border-primary hover:text-primary transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                                Tambah Role Baru
+                            </button>
+</div>
+</div>
+</div>
+<!-- Permission Table (Right) -->
+<div class="col-span-12 lg:col-span-9">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant overflow-hidden">
+<!-- Module Permissions Header -->
+<div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Detail Izin: <span class="text-primary active-role-name">Administrator</span></h3>
+<p class="text-body-md text-on-surface-variant">Tentukan akses spesifik untuk setiap modul aplikasi.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container text-on-surface font-label-md rounded-lg border border-outline-variant hover:bg-surface-dim transition-colors">Pilih Semua</button>
+<button class="px-4 py-2 bg-surface-container text-on-surface font-label-md rounded-lg border border-outline-variant hover:bg-surface-dim transition-colors">Reset</button>
+</div>
+</div>
+<!-- Grid Header -->
+<div class="grid grid-cols-12 gap-4 px-lg py-4 border-b border-outline-variant bg-surface-container-lowest text-on-surface-variant font-label-md uppercase tracking-wider">
+<div class="col-span-5">Modul Sistem</div>
+<div class="col-span-2 text-center">Lihat</div>
+<div class="col-span-3 text-center">Tambah/Edit</div>
+<div class="col-span-2 text-center">Hapus</div>
+</div>
+<!-- Module Rows -->
+<div class="divide-y divide-outline-variant">
+<!-- Module Row: Dashboard -->
+<div class="grid grid-cols-12 gap-4 px-lg py-4 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">dashboard</span>
+</div>
+<div>
+<p class="font-title-lg text-[15px] text-on-surface">Dashboard</p>
+<p class="text-[12px] text-on-surface-variant">Ringkasan data &amp; statistik utama</p>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-3 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-2 flex justify-center">
+<input class="w-5 h-5 rounded text-primary opacity-20 border-outline-variant" disabled="" type="checkbox"/>
+</div>
+</div>
+<!-- Module Row: Manajemen Siswa -->
+<div class="grid grid-cols-12 gap-4 px-lg py-4 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">group</span>
+</div>
+<div>
+<p class="font-title-lg text-[15px] text-on-surface">Manajemen Siswa</p>
+<p class="text-[12px] text-on-surface-variant">Data induk &amp; riwayat siswa</p>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-3 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+</div>
+<!-- Module Row: Pembayaran -->
+<div class="grid grid-cols-12 gap-4 px-lg py-4 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/10 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="font-title-lg text-[15px] text-on-surface">Pembayaran SPP</p>
+<p class="text-[12px] text-on-surface-variant">Transaksi &amp; penagihan rutin</p>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-3 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+</div>
+<!-- Module Row: Laporan -->
+<div class="grid grid-cols-12 gap-4 px-lg py-4 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-error-container/20 flex items-center justify-center text-error">
+<span class="material-symbols-outlined">assessment</span>
+</div>
+<div>
+<p class="font-title-lg text-[15px] text-on-surface">Laporan Keuangan</p>
+<p class="text-[12px] text-on-surface-variant">Ekspor &amp; cetak laporan bulanan</p>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-3 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+</div>
+<!-- Module Row: Pengaturan -->
+<div class="grid grid-cols-12 gap-4 px-lg py-4 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-5 flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-outline/10 flex items-center justify-center text-outline">
+<span class="material-symbols-outlined">settings</span>
+</div>
+<div>
+<p class="font-title-lg text-[15px] text-on-surface">Pengaturan Sistem</p>
+<p class="text-[12px] text-on-surface-variant">Konfigurasi &amp; hak akses</p>
+</div>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-3 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+<div class="col-span-2 flex justify-center">
+<input checked="" class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" type="checkbox"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Context Card -->
+<div class="mt-lg p-lg bg-surface-container-low border border-primary/20 rounded-xl flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<h4 class="font-title-lg text-[16px] text-on-surface mb-1">Penting: Perubahan Hak Akses</h4>
+<p class="text-body-md text-on-surface-variant leading-relaxed">
+                                Menghapus atau mengubah hak akses untuk role <span class="font-semibold">Administrator</span> sangat tidak disarankan. Pastikan setidaknya satu role memiliki akses penuh ke menu Pengaturan untuk menghindari akun terkunci (lockout). Perubahan akan langsung diterapkan pada login sesi berikutnya bagi pengguna terkait.
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('.role-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active classes from all tabs
+                document.querySelectorAll('.role-tab').forEach(t => {
+                    t.classList.remove('bg-primary-container/10', 'border-l-4', 'border-primary', 'text-primary');
+                    t.classList.add('hover:bg-surface-container-low', 'text-on-surface-variant');
+                    const label = t.querySelector('.font-label-md');
+                    if (label) label.classList.add('text-on-surface');
+                });
+                
+                // Add active classes to the clicked tab
+                this.classList.add('bg-primary-container/10', 'border-l-4', 'border-primary', 'text-primary');
+                this.classList.remove('hover:bg-surface-container-low', 'text-on-surface-variant');
+                const activeLabel = this.querySelector('.font-label-md');
+                if (activeLabel) activeLabel.classList.remove('text-on-surface');
+
+                // Update detail header text
+                const roleName = this.querySelector('.font-label-md').innerText;
+                document.querySelector('.active-role-name').innerText = roleName;
+            });
+        });
+    </script>
+</body></html>

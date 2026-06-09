@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Portal Orang Tua - PAUD Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#943700",
+                        "on-secondary-container": "#fffbff",
+                        "background": "#f8f9ff",
+                        "on-secondary-fixed": "#0f0069",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "inverse-surface": "#213145",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "tertiary-fixed": "#ffdbcd",
+                        "outline-variant": "#c3c6d7",
+                        "on-primary-container": "#eeefff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#434655",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "surface-dim": "#cbdbf5",
+                        "surface-container": "#e5eeff",
+                        "tertiary-fixed-dim": "#ffb596",
+                        "surface-variant": "#d3e4fe",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#00174b",
+                        "surface-tint": "#0053db",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-background": "#0b1c30",
+                        "surface": "#f8f9ff",
+                        "surface-container-low": "#eff4ff",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#bc4800",
+                        "primary-fixed": "#dbe1ff",
+                        "inverse-primary": "#b4c5ff",
+                        "on-surface": "#0b1c30",
+                        "surface-container-highest": "#d3e4fe",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8f9ff",
+                        "secondary-container": "#645efb",
+                        "surface-container-high": "#dce9ff",
+                        "secondary": "#4b41e1",
+                        "outline": "#737686",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#ffede6",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed": "#360f00",
+                        "primary": "#004ac6",
+                        "secondary-fixed": "#e2dfff",
+                        "on-tertiary-fixed-variant": "#7d2d00",
+                        "on-secondary-fixed-variant": "#3323cc"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sidebar-width": "260px",
+                        "base": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "code": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "title-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "code": ["13px", {"lineHeight": "18px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-sm": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex">
+<!-- SIDEBAR -->
+<aside class="fixed left-0 top-0 h-full w-[260px] bg-inverse-surface shadow-md flex flex-col z-50">
+<div class="p-lg">
+<h1 class="font-display-sm text-display-sm text-surface-lowest text-white">PAUD Management</h1>
+<p class="font-body-md text-body-md text-outline-variant opacity-70">Portal Orang Tua</p>
+</div>
+<nav class="flex-1 mt-md space-y-1">
+<a class="bg-primary-container text-on-primary-container border-l-4 border-primary-fixed px-4 py-3 flex items-center gap-3 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="text-outline-variant hover:text-surface-lowest hover:bg-on-surface-variant/10 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-md text-label-md">Pembayaran SPP</span>
+</a>
+<a class="text-outline-variant hover:text-surface-lowest hover:bg-on-surface-variant/10 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md text-label-md">Data Siswa</span>
+</a>
+<a class="text-outline-variant hover:text-surface-lowest hover:bg-on-surface-variant/10 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-md text-label-md">Laporan Keuangan</span>
+</a>
+<a class="text-outline-variant hover:text-surface-lowest hover:bg-on-surface-variant/10 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Manajemen Kelas</span>
+</a>
+<a class="text-outline-variant hover:text-surface-lowest hover:bg-on-surface-variant/10 px-4 py-3 flex items-center gap-3 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Pengaturan</span>
+</a>
+</nav>
+<div class="p-md border-t border-on-surface-variant/20">
+<button class="w-full bg-primary-container text-on-primary text-label-md font-label-md py-3 rounded-lg hover:opacity-90 transition-opacity flex items-center justify-center gap-2 mb-md">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Input Pembayaran Baru
+            </button>
+<div class="space-y-1">
+<a class="text-outline-variant hover:text-surface-lowest px-4 py-2 flex items-center gap-3 text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+                    Bantuan
+                </a>
+<a class="text-outline-variant hover:text-surface-lowest px-4 py-2 flex items-center gap-3 text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Keluar
+                </a>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="ml-[260px] flex-1 flex flex-col min-h-screen">
+<!-- HEADER / TOPBAR -->
+<header class="h-16 px-lg bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center sticky top-0 z-40">
+<div class="flex items-center gap-xl">
+<h2 class="font-headline-md text-headline-md font-bold text-on-surface">Sistem Pembayaran SPP</h2>
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-full text-body-md w-64 focus:ring-2 focus:ring-primary/20" placeholder="Cari transaksi..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined">mail</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-2"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<div class="text-right hidden sm:block">
+<p class="font-label-md text-label-md text-on-surface">Ibu Siti Aminah</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Wali Murid</p>
+</div>
+<img alt="User Avatar" class="w-10 h-10 rounded-full object-cover border-2 border-primary-fixed" data-alt="A professional and friendly portrait of a middle-aged Southeast Asian woman with a gentle smile, wearing a modest hijab and professional attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCxVmKhcTYjbk2RVfs6avEr9-si-O5Q3NJRdR4sf9crhA5rvqXA3rD5HoiXR-d2ANC1GObzKksDiPDWakRY4KpPrCbYp0w0z3Jus4ob460GaVn6g9CYWubFJgfvW9qJyzPxzyyMWN1ThHdv4zOTEE1SImKqGHVIXyQNxw6Qn16N94n1BTGtNSjxFdyudNQUA90X8oEKWMwUEHA858nJE9j7cQg1r24aArR_bYTTXNM-TW9tVygKXPvbNz2Y1ldp9uU2juwNwY0agw"/>
+</div>
+</div>
+</header>
+<!-- CANVAS -->
+<div class="p-lg max-w-7xl mx-auto w-full">
+<!-- Welcome Section -->
+<div class="mb-xl">
+<h1 class="font-display-sm text-display-sm text-on-surface">Selamat Datang, Ibu Siti</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Pantau perkembangan administrasi dan riwayat pembayaran ananda dengan mudah.</p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-lg">
+<!-- Child Profile Summary (Col 4) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+<div class="bg-white p-lg rounded-xl border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-md">
+<img alt="Ananda Profile" class="w-32 h-32 rounded-full object-cover border-4 border-surface-container" data-alt="A cheerful close-up portrait of a young preschool-aged child smiling brightly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlMOxx2Bs4hZSSSbvnXU8csBUle2ZvGNovFdZP6SWJOQgMY0TUIS24H_JsHdvIqagRJj0J0g2aCcfkCIESfWq51iZQaVjCKop8Y0DJpxDrOijW2uMu0BWajImJL6g5ELDwKYlVJhe0iGzeRghJYhPCRI00sBh94U_Xl_znPTj35BKuaeIS9HtnM7gQOnwdqlssuxRP59GoJGUQxFtLpmhqFR0pSLIg8wFpzU1uGvRcbcBJnsYRGyaNsO-UCrW1mOwnrPP5xZGAsIk"/>
+<div class="absolute bottom-1 right-1 bg-primary w-8 h-8 rounded-full border-4 border-white flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[16px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Ahmad Rifai</h3>
+<p class="text-primary font-label-md tracking-widest uppercase mb-4">NIS: 202301045</p>
+<div class="w-full pt-md border-t border-outline-variant">
+<div class="grid grid-cols-2 gap-md">
+<div class="text-left">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Kelas</p>
+<p class="font-title-lg text-title-lg text-on-surface leading-tight">TK B - Bintang</p>
+</div>
+<div class="text-left">
+<p class="text-[10px] text-on-surface-variant uppercase font-bold">Tahun Ajaran</p>
+<p class="font-title-lg text-title-lg text-on-surface leading-tight">2023 / 2024</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Quick Links -->
+<div class="bg-surface-container-low p-md rounded-xl border border-outline-variant space-y-3">
+<p class="font-label-md text-label-md text-on-surface-variant px-2">Akses Cepat</p>
+<button class="w-full flex items-center justify-between p-3 bg-white hover:bg-primary-container hover:text-on-primary-container rounded-lg border border-outline-variant group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">receipt_long</span>
+<span class="font-label-md">Cara Pembayaran</span>
+</div>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-3 bg-white hover:bg-primary-container hover:text-on-primary-container rounded-lg border border-outline-variant group transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary group-hover:text-on-primary-container">history</span>
+<span class="font-label-md">Riwayat Lengkap</span>
+</div>
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Payment Status & Arrears (Col 8) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-lg">
+<!-- Main Status Card -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<div class="bg-primary p-lg rounded-xl shadow-lg relative overflow-hidden group">
+<!-- Background Decoration -->
+<div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl group-hover:scale-110 transition-transform"></div>
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<p class="text-white/80 font-label-md mb-1 uppercase tracking-wider">Status Pembayaran Bulan Ini</p>
+<h2 class="text-white font-display-sm text-display-sm">November 2023</h2>
+</div>
+<div class="mt-xl flex items-end justify-between">
+<div class="bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/30 flex items-center gap-2">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-white font-bold text-lg">LUNAS</span>
+</div>
+<div class="text-right">
+<p class="text-white/70 text-xs">Dibayar pada</p>
+<p class="text-white font-medium">05 Nov 2023</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-error-container p-lg rounded-xl border border-error/20 flex flex-col justify-between shadow-sm">
+<div>
+<p class="text-on-error-container font-label-md mb-1 uppercase tracking-wider opacity-80">Total Tunggakan</p>
+<h2 class="text-on-error-container font-display-sm text-display-sm">Rp 750.000</h2>
+</div>
+<div class="mt-xl flex items-center gap-3 text-on-error-container">
+<span class="material-symbols-outlined text-error">warning</span>
+<p class="font-body-md">Ada 2 bulan yang belum terbayar</p>
+</div>
+</div>
+</div>
+<!-- Arrears Details (Rincian Tunggakan) -->
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center bg-surface-bright">
+<h3 class="font-title-lg text-title-lg text-on-surface">Rincian Tunggakan</h3>
+<button class="text-primary font-label-md flex items-center gap-1 hover:underline">
+                                Bayar Sekarang
+                                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="divide-y divide-outline-variant">
+<div class="p-lg flex items-center justify-between hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">SPP Oktober 2023</p>
+<p class="text-on-surface-variant font-body-md">Jatuh tempo: 10 Okt 2023</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-surface">Rp 375.000</p>
+<span class="inline-block px-2 py-0.5 rounded text-[10px] bg-error-container text-on-error-container font-bold uppercase">Terlambat 25 Hari</span>
+</div>
+</div>
+<div class="p-lg flex items-center justify-between hover:bg-surface-container-lowest transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined">event_busy</span>
+</div>
+<div>
+<p class="font-title-lg text-title-lg text-on-surface">SPP September 2023</p>
+<p class="text-on-surface-variant font-body-md">Jatuh tempo: 10 Sep 2023</p>
+</div>
+</div>
+<div class="text-right">
+<p class="font-headline-md text-headline-md text-on-surface">Rp 375.000</p>
+<span class="inline-block px-2 py-0.5 rounded text-[10px] bg-error-container text-on-error-container font-bold uppercase">Terlambat 55 Hari</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Transaction History Table (Col 12) -->
+<div class="col-span-12">
+<div class="bg-white rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-lg py-md border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-title-lg text-title-lg text-on-surface">Riwayat Transaksi Terakhir</h3>
+<div class="flex gap-md">
+<button class="px-4 py-2 text-label-md font-label-md text-on-surface-variant border border-outline-variant rounded-lg hover:bg-surface-container-low transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                    Filter
+                                </button>
+<button class="px-4 py-2 text-label-md font-label-md text-primary border border-primary/20 rounded-lg hover:bg-primary-container/5 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                    Download PDF
+                                </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-surface-container-low border-b border-outline-variant">
+<tr>
+<th class="px-lg py-4 font-label-md text-label-md text-on-surface-variant uppercase">Tanggal</th>
+<th class="px-lg py-4 font-label-md text-label-md text-on-surface-variant uppercase">Bulan SPP</th>
+<th class="px-lg py-4 font-label-md text-label-md text-on-surface-variant uppercase">Nominal</th>
+<th class="px-lg py-4 font-label-md text-label-md text-on-surface-variant uppercase">Metode</th>
+<th class="px-lg py-4 font-label-md text-label-md text-on-surface-variant uppercase">Status</th>
+<th class="px-lg py-4 font-label-md text-label-md text-on-surface-variant uppercase text-center">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-lg py-4 font-body-md text-on-surface">05 Nov 2023, 09:12</td>
+<td class="px-lg py-4 font-body-md text-on-surface">November 2023</td>
+<td class="px-lg py-4 font-headline-md text-on-surface">Rp 375.000</td>
+<td class="px-lg py-4 font-body-md text-on-surface">Transfer BCA</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                                VALID
+                                            </span>
+</td>
+<td class="px-lg py-4 text-center">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">receipt</span>
+</button>
+</td>
+</tr>
+<tr class="bg-surface-container-lowest hover:bg-surface-bright transition-colors group">
+<td class="px-lg py-4 font-body-md text-on-surface">12 Aug 2023, 14:30</td>
+<td class="px-lg py-4 font-body-md text-on-surface">Agustus 2023</td>
+<td class="px-lg py-4 font-headline-md text-on-surface">Rp 375.000</td>
+<td class="px-lg py-4 font-body-md text-on-surface">Tunai (Kasir)</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                                VALID
+                                            </span>
+</td>
+<td class="px-lg py-4 text-center">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">receipt</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors group">
+<td class="px-lg py-4 font-body-md text-on-surface">10 Jul 2023, 10:05</td>
+<td class="px-lg py-4 font-body-md text-on-surface">Juli 2023</td>
+<td class="px-lg py-4 font-headline-md text-on-surface">Rp 450.000</td>
+<td class="px-lg py-4 font-body-md text-on-surface">Transfer Mandiri</td>
+<td class="px-lg py-4">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-[12px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                                VALID
+                                            </span>
+</td>
+<td class="px-lg py-4 text-center">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">receipt</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer class="mt-auto p-lg border-t border-outline-variant text-center">
+<p class="font-body-md text-on-surface-variant">© 2023 PAUD Management System. Semua hak cipta dilindungi.</p>
+</footer>
+</main>
+<script>
+        // Micro-interactions and subtle effects
+        document.querySelectorAll('button, a').forEach(el => {
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.98)';
+            });
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1)';
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+        });
+
+        // Search Bar Focus Effect
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.classList.add('ring-2', 'ring-primary/20');
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.classList.remove('ring-2', 'ring-primary/20');
+            });
+        }
+    </script>
+</body></html>
